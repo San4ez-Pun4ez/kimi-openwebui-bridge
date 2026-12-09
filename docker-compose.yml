@@ -1,0 +1,13 @@
+services:
+  bridge:
+    build: .
+    container_name: kimi-owui-bridge
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"   # bind to localhost; publish via a reverse proxy with TLS
+    volumes:
+      - bridge-data:/data
+
+volumes:
+  bridge-data:
