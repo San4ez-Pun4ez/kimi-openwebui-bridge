@@ -79,7 +79,7 @@ The full breakdown lives in `server.py`; here is only the list:
 
 1. **421 Invalid Host header** when accessed by IP/hostname — OWUI has DNS-rebinding protection enabled. Fix it with the `WEBUI_AUTH`/`ENV` flag or a `Host` header; in newer versions — with `TransportSecuritySettings(enable_dns_rebinding_protection=False)`.
 2. **API paths**: collection endpoints require a trailing slash (`/api/v1/chats/`), while hitting an item path without the slash may return the SPA HTML stub instead of JSON. Always check the response `Content-Type`.
-3. **Native tools only fire on the streaming path** — the request must go with `stream: true` and a `features` object.
+3. **Native tools only fire on the streaming path** — the request must be sent with `stream: true` and a `features` object.
 4. **A chat is created only when `chat_id` is not passed** — for idempotent sending into an existing chat, always pass `chat_id`.
 5. **History lives in `history.messages`**, not in `chat.messages`: a dictionary of `id → message`, with the chain built via `parentId` starting from `currentId`.
 6. **Model function tools are stored in the model settings**: `meta.toolIds`, not in the chat.
