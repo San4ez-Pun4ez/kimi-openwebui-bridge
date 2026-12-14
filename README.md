@@ -1,5 +1,7 @@
 # kimi-openwebui-bridge
 
+[English](README.en.md) | [Русский](README.md)
+
 Эталонная реализация моста, который связывает ИИ-агента **Kimi** (Moonshot AI) с локальным **Open WebUI** через MCP (Model Context Protocol). Мост выставляет наружу несколько инструментов, которыми внешний агент управляет чатами и кодером-агентом внутри Open WebUI.
 
 > Проект **неофициальный**. Авторы не связаны с Moonshot AI и с командой Open WebUI. Названия Kimi и Open WebUI принадлежат их правообладателям.
@@ -90,9 +92,9 @@ uvicorn server:app --host 127.0.0.1 --port 8080
 - Мост должен доверять только одному вызывающему (по токену), OWUI-ключ — только мосту.
 - До выкладки в интернет пройдитесь по `SECURITY.md`.
 
-## English summary
+## English documentation
 
-A reference (simplified, not production-grade) MCP bridge that lets an external agent (Kimi by Moonshot AI) drive a local Open WebUI instance over its REST API: list chats, send messages (streaming, with native tools), read history. Ships as a FastMCP ASGI app with token auth, Docker assets, and a checklist of Open WebUI API quirks (421 host-header, trailing-slash vs SPA stubs, streaming-only native tools, history in `history.messages`, function tools in model `meta.toolIds`). Unofficial; not affiliated with Moonshot AI or the Open WebUI team; trademarks belong to their owners.
+Полный английский перевод (полная копия всех разделов): [`README.en.md`](README.en.md).
 
 ## Лицензия
 
